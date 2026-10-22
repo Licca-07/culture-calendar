@@ -9,6 +9,7 @@ import {
   isSameMonth,
   isWithinInterval,
   parseISO,
+  startOfDay,
   startOfMonth,
   startOfWeek,
 } from 'date-fns'
@@ -53,11 +54,11 @@ function overlapsDay(event: CultureEvent, day: Date) {
 export default function App() {
   const [events, setEvents] = useState<CultureEvent[]>([])
   const [artistSeed, setArtistSeed] = useState<ArtistSeed | null>(null)
-  const [cursor, setCursor] = useState(() => startOfMonth(new Date(2026, 8, 1)))
+  const [today] = useState(() => new Date())
+  const [cursor, setCursor] = useState(() => startOfMonth(today))
   const [type, setType] = useState<TypeFilter>('all')
   const [city, setCity] = useState<CityFilter>('all')
-  const [selected, setSelected] = useState<Date | null>(new Date(2026, 8, 10))
-  const [today] = useState(() => new Date())
+  const [selected, setSelected] = useState<Date | null>(() => today)
 
   useEffect(() => {
     fetch('./events.json')
@@ -96,10 +97,10 @@ export default function App() {
   const upcoming = useMemo(
     () =>
       [...filtered]
-        .filter((e) => parseISO(e.end) >= new Date(2026, 8, 10))
+        .filter((e) => parseISO(e.end) >= startOfDay(today))
         .sort((a, b) => a.start.localeCompare(b.start))
         .slice(0, 16),
-    [filtered],
+    [filtered, today],
   )
 
   const editionDate = selected ?? today
