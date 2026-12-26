@@ -1,0 +1,320 @@
+{
+  "updatedAt": "2026-12-26T08:25:40.005Z",
+  "today": "2026-12-26",
+  "sources": [
+    {
+      "id": "tobikan",
+      "type": "art",
+      "ok": 1,
+      "failed": [],
+      "events": 6
+    },
+    {
+      "id": "mori",
+      "type": "art",
+      "ok": 1,
+      "failed": [],
+      "events": 4
+    },
+    {
+      "id": "nmwa",
+      "type": "art",
+      "ok": 2,
+      "failed": [],
+      "events": 3
+    },
+    {
+      "id": "nact",
+      "type": "art",
+      "ok": 1,
+      "failed": [],
+      "events": 2
+    },
+    {
+      "id": "tnm",
+      "type": "art",
+      "ok": 1,
+      "failed": [],
+      "events": 2
+    },
+    {
+      "id": "mot",
+      "type": "art",
+      "ok": 1,
+      "failed": [],
+      "events": 8
+    },
+    {
+      "id": "teien",
+      "type": "art",
+      "ok": 1,
+      "failed": [],
+      "events": 4
+    },
+    {
+      "id": "artizon",
+      "type": "art",
+      "ok": 1,
+      "failed": [],
+      "events": 7
+    },
+    {
+      "id": "topmuseum",
+      "type": "art",
+      "ok": 1,
+      "failed": [],
+      "events": 3
+    },
+    {
+      "id": "kyohaku",
+      "type": "art",
+      "ok": 1,
+      "failed": [],
+      "events": 7
+    },
+    {
+      "id": "kyocera",
+      "type": "art",
+      "ok": 1,
+      "failed": [],
+      "events": 8
+    },
+    {
+      "id": "momak",
+      "type": "art",
+      "ok": 1,
+      "failed": [],
+      "events": 1
+    },
+    {
+      "id": "rakuten-fwt",
+      "type": "fashion",
+      "ok": 2,
+      "failed": [],
+      "events": 3
+    },
+    {
+      "id": "hikarie8",
+      "type": "fashion",
+      "ok": 1,
+      "failed": [],
+      "events": 12
+    },
+    {
+      "id": "tiff",
+      "type": "film",
+      "ok": 1,
+      "failed": [
+        "401 https://2027.tiff-jp.net/ja/"
+      ],
+      "events": 0
+    },
+    {
+      "id": "hibiya-cinema",
+      "type": "film",
+      "ok": 1,
+      "failed": [],
+      "events": 0
+    },
+    {
+      "id": "sumida-park-cinema",
+      "type": "film",
+      "ok": 1,
+      "failed": [],
+      "events": 0
+    },
+    {
+      "id": "shinjuku-park-cinema",
+      "type": "film",
+      "ok": 2,
+      "failed": [],
+      "events": 0
+    },
+    {
+      "id": "azabudai-outdoor-cinema",
+      "type": "film",
+      "ok": 1,
+      "failed": [],
+      "events": 0
+    },
+    {
+      "id": "sakanaction",
+      "type": "music",
+      "ok": 2,
+      "failed": [],
+      "events": 5
+    },
+    {
+      "id": "breimen",
+      "type": "music",
+      "ok": 2,
+      "failed": [],
+      "events": 0
+    },
+    {
+      "id": "tempalay",
+      "type": "music",
+      "ok": 1,
+      "failed": [],
+      "events": 1
+    },
+    {
+      "id": "yonige",
+      "type": "music",
+      "ok": 1,
+      "failed": [],
+      "events": 1
+    },
+    {
+      "id": "dygl",
+      "type": "music",
+      "ok": 2,
+      "failed": [],
+      "events": 0
+    },
+    {
+      "id": "vaundy",
+      "type": "music",
+      "ok": 1,
+      "failed": [],
+      "events": 0
+    },
+    {
+      "id": "kroi",
+      "type": "music",
+      "ok": 2,
+      "failed": [],
+      "events": 2
+    },
+    {
+      "id": "billyrrom",
+      "type": "music",
+      "ok": 1,
+      "failed": [],
+      "events": 0
+    },
+    {
+      "id": "chilldspot",
+      "type": "music",
+      "ok": 1,
+      "failed": [],
+      "events": 0
+    },
+    {
+      "id": "shin-tokyo",
+      "type": "music",
+      "ok": 1,
+      "failed": [],
+      "events": 2
+    },
+    {
+      "id": "sirup",
+      "type": "music",
+      "ok": 1,
+      "failed": [],
+      "events": 1
+    },
+    {
+      "id": "stuts",
+      "type": "music",
+      "ok": 1,
+      "failed": [],
+      "events": 0
+    },
+    {
+      "id": "suchmos",
+      "type": "music",
+      "ok": 1,
+      "failed": [],
+      "events": 4
+    },
+    {
+      "id": "king-gnu",
+      "type": "music",
+      "ok": 2,
+      "failed": [],
+      "events": 0
+    },
+    {
+      "id": "lucky-kilimanjaro",
+      "type": "music",
+      "ok": 1,
+      "failed": [],
+      "events": 2
+    },
+    {
+      "id": "halley",
+      "type": "music",
+      "ok": 1,
+      "failed": [],
+      "events": 0
+    },
+    {
+      "id": "ovall",
+      "type": "music",
+      "ok": 0,
+      "failed": [
+        "fetch failed"
+      ],
+      "events": 0
+    },
+    {
+      "id": "durdn",
+      "type": "music",
+      "ok": 0,
+      "failed": [
+        "fetch failed"
+      ],
+      "events": 0
+    },
+    {
+      "id": "gen-hoshino",
+      "type": "music",
+      "ok": 1,
+      "failed": [],
+      "events": 0
+    },
+    {
+      "id": "cornelius",
+      "type": "music",
+      "ok": 1,
+      "failed": [],
+      "events": 1
+    },
+    {
+      "id": "millennium-parade",
+      "type": "music",
+      "ok": 1,
+      "failed": [],
+      "events": 0
+    },
+    {
+      "id": "nulbarich",
+      "type": "music",
+      "ok": 1,
+      "failed": [],
+      "events": 0
+    },
+    {
+      "id": "mitsume",
+      "type": "music",
+      "ok": 1,
+      "failed": [],
+      "events": 0
+    },
+    {
+      "id": "mono-no-aware",
+      "type": "music",
+      "ok": 1,
+      "failed": [],
+      "events": 0
+    }
+  ],
+  "counts": {
+    "total": 83,
+    "music": 19,
+    "art": 55,
+    "fashion": 9,
+    "film": 0
+  }
+}

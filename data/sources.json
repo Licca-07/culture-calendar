@@ -1,0 +1,172 @@
+{
+  "art": [
+    {
+      "id": "tobikan",
+      "name": "東京都美術館",
+      "city": "tokyo",
+      "urls": ["https://www.tobikan.jp/exhibition/"]
+    },
+    {
+      "id": "mori",
+      "name": "森美術館",
+      "city": "tokyo",
+      "urls": ["https://www.mori.art.museum/jp/exhibitions/"]
+    },
+    {
+      "id": "nmwa",
+      "name": "国立西洋美術館",
+      "city": "tokyo",
+      "urls": [
+        "https://www.nmwa.go.jp/jp/exhibitions/current.html",
+        "https://www.nmwa.go.jp/jp/exhibitions/upcoming.html"
+      ],
+      "dropIf": ["常設展", "コレクション・イン・フォーカス", "ボランティア"]
+    },
+    {
+      "id": "nact",
+      "name": "国立新美術館",
+      "city": "tokyo",
+      "urls": ["https://www.nact.jp/exhibition_special/"]
+    },
+    {
+      "id": "tnm",
+      "name": "東京国立博物館",
+      "city": "tokyo",
+      "parser": "tnm-json",
+      "urls": ["https://www.tnm.jp/data/schedule.json"],
+      "keepIf": ["特別展", "特別企画"]
+    },
+    {
+      "id": "mot",
+      "name": "東京都現代美術館",
+      "city": "tokyo",
+      "parser": "mot-json",
+      "urls": ["https://www.mot-art-museum.jp/json/exhibitions/exhibitions.json"]
+    },
+    {
+      "id": "teien",
+      "name": "東京都庭園美術館",
+      "city": "tokyo",
+      "urls": ["https://www.teien-art-museum.ne.jp/exhibition/"]
+    },
+    {
+      "id": "artizon",
+      "name": "アーティゾン美術館",
+      "city": "tokyo",
+      "urls": ["https://www.artizon.museum/exhibition/"]
+    },
+    {
+      "id": "topmuseum",
+      "name": "東京都写真美術館",
+      "city": "tokyo",
+      "urls": ["https://topmuseum.jp/"]
+    },
+    {
+      "id": "kyohaku",
+      "name": "京都国立博物館",
+      "city": "kyoto",
+      "urls": ["https://www.kyohaku.go.jp/jp/exhibitions/"],
+      "keepIf": ["特別展", "特集"]
+    },
+    {
+      "id": "kyocera",
+      "name": "京都市京セラ美術館",
+      "city": "kyoto",
+      "urls": ["https://kyotocity-kyocera.museum/exhibition"]
+    },
+    {
+      "id": "momak",
+      "name": "京都国立近代美術館",
+      "city": "kyoto",
+      "urls": ["https://www.momak.go.jp/Japanese/"]
+    }
+  ],
+  "fashion": [
+    {
+      "id": "rakuten-fwt",
+      "name": "Rakuten Fashion Week TOKYO",
+      "city": "tokyo",
+      "venue": "渋谷ヒカリエほか",
+      "parser": "festival",
+      "urls": [
+        "https://rakutenfashionweektokyo.com/jp/",
+        "https://rakutenfashionweektokyo.com/jp/the44th/"
+      ]
+    },
+    {
+      "id": "hikarie8",
+      "name": "Creative Space 8/",
+      "city": "tokyo",
+      "urls": ["https://www.hikarie8.com/"]
+    }
+  ],
+  "film": [
+    {
+      "id": "tiff",
+      "name": "東京国際映画祭",
+      "city": "tokyo",
+      "venue": "日比谷・有楽町・丸の内・銀座ほか",
+      "parser": "festival",
+      "urlTemplate": "https://{year}.tiff-jp.net/ja/"
+    },
+    {
+      "id": "hibiya-cinema",
+      "name": "HIBIYA CINEMA FESTIVAL",
+      "city": "tokyo",
+      "venue": "東京ミッドタウン日比谷／日比谷公園／日比谷オクロジ",
+      "parser": "festival",
+      "urls": ["https://www.hibiya.tokyo-midtown.com/hibiya-cinema-festival/"]
+    },
+    {
+      "id": "sumida-park-cinema",
+      "name": "すみだパークシネマフェスティバル",
+      "city": "tokyo",
+      "venue": "隅田公園そよ風ひろば",
+      "parser": "festival",
+      "urls": ["https://sumidapark-cinema.studio.site/"]
+    },
+    {
+      "id": "shinjuku-park-cinema",
+      "name": "新宿パークシネマフェスティバル",
+      "city": "tokyo",
+      "venue": "新宿中央公園",
+      "parser": "festival",
+      "urlTemplate": "https://kanko-shinjuku.jp/cinema{year}/-/index.html"
+    },
+    {
+      "id": "azabudai-outdoor-cinema",
+      "name": "麻布台ヒルズ OUTDOOR CINEMA",
+      "city": "tokyo",
+      "venue": "麻布台ヒルズ 中央広場",
+      "parser": "festival",
+      "urls": ["https://www.azabudai-hills.com/whats_on/"],
+      "titleMustInclude": ["OUTDOOR CINEMA", "アウトドアシネマ", "野外シネマ", "野外上映"]
+    }
+  ],
+  "music": [
+    { "id": "sakanaction", "name": "サカナクション", "urls": ["https://sakanaction.jp/feature/tour2026-2027", "https://sakanaction.jp/"] },
+    { "id": "breimen", "name": "BREIMEN", "urls": ["https://breimen-fc.com/", "https://brei.men/"] },
+    { "id": "tempalay", "name": "Tempalay", "urls": ["https://tempalay.jp/live/"] },
+    { "id": "yonige", "name": "yonige", "urls": ["https://yonige.net/contents/live"] },
+    { "id": "dygl", "name": "DYGL", "urls": ["https://dayglotheband.com/shows/", "https://dayglotheband.com/"] },
+    { "id": "vaundy", "name": "Vaundy", "urls": ["https://vaundy.jp/"] },
+    { "id": "kroi", "name": "Kroi", "urls": ["https://special.kroi.net/tour/", "https://kroi.net/"] },
+    { "id": "billyrrom", "name": "Billyrrom", "urls": ["https://billyrrom.com/"] },
+    { "id": "chilldspot", "name": "chilldspot", "urls": ["https://chilldspot.jp/"] },
+    { "id": "shin-tokyo", "name": "新東京", "urls": ["https://shintokyo.city/show/"] },
+    { "id": "sirup", "name": "SIRUP", "urls": ["https://sirup.online/wp/live/"] },
+    { "id": "stuts", "name": "STUTS", "urls": ["https://stutsbeats.com/"] },
+    { "id": "suchmos", "name": "Suchmos", "urls": ["https://www.suchmos.com/live/"] },
+    { "id": "king-gnu", "name": "King Gnu", "urls": ["https://kinggnu.jp/", "https://www.sonymusic.co.jp/artist/kinggnu/live/"] },
+    { "id": "lucky-kilimanjaro", "name": "Lucky Kilimanjaro", "urls": ["https://www.luckykilimanjaro.net/live/"] },
+    { "id": "halley", "name": "HALLEY", "urls": ["https://www.halley-official.com/"] },
+    { "id": "ovall", "name": "Ovall", "urls": ["https://www.ovall.jp/"] },
+    { "id": "durdn", "name": "DURDN", "urls": ["https://durdn.com/"] },
+    { "id": "gen-hoshino", "name": "星野源", "urls": ["https://hoshinogen.com/"] },
+    { "id": "cornelius", "name": "Cornelius", "urls": ["https://cornelius-sound.com/"] },
+    { "id": "millennium-parade", "name": "millennium parade", "urls": ["https://millenniumparade.com/"] },
+    { "id": "nulbarich", "name": "Nulbarich", "urls": ["https://nulbarich.com/"] },
+    { "id": "mitsume", "name": "mitsume", "urls": ["https://mitsume.com/"] },
+    { "id": "mono-no-aware", "name": "mono no aware", "urls": ["https://mono-no-aware.com/"] }
+  ]
+}
