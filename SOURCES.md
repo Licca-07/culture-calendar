@@ -1,59 +1,51 @@
 # Culture Calendar — データソース方針
 
-Notion にはこのWebアプリのURLを貼るだけ。収集は別レイヤー。
+Notion にはこのWebアプリのURLを貼るだけ。予定は公式ページから毎日自動取得する。
 
-## 美術 → Tokyo Art Beat（本線）
+## 取り方
 
-- サイト: https://www.tokyoartbeat.com/
-- 強み: 展覧会の網羅性が高く、mei型の美術導線に合う
-- 注意: かつての公開APIは現状あてにしない。v1は **週次で人手／Cursorが拾って JSON に入れる**
-- 京都も TAB や公式館サイトで補完
+- 公式ページに出ているタイトル、会期、会場、公式リンクだけを保存する
+- 終了した予定は残さない
+- 取得に失敗したソースは、前回の未来分を残す
 
-## 音楽 → アーティスト起点（本線）
+実装: `data/sources.json` と `scripts/update-events.mjs`
 
-集約サイトの全件スクレイプはしない。
+## 美術
 
-```text
-1. public/artists.json の core（MAKI実装時に羅列した作家が中心）
-2. それに紐づく related
-3. 補完検索だけ LIVENEX / LiveScopra / 公式
-```
+東京・京都の公式館ページを見る。
+
+- 東京都美術館、森美術館、国立西洋美術館、国立新美術館
+- 東京国立博物館、東京都現代美術館、東京都庭園美術館
+- アーティゾン美術館、東京都写真美術館
+- 京都国立博物館、京都市京セラ美術館、京都国立近代美術館
+
+## 音楽
+
+`public/artists.json` の core を起点にする。公式URLがあるアーティストの東京・京都公演を拾う。
 
 詳細: [`docs/MUSIC_ARTISTS.md`](./docs/MUSIC_ARTISTS.md)
 
-| レイヤー | 役割 |
-|----------|------|
-| `artists.json` | 誰を追うか（コア→関連） |
-| LIVENEX / LiveScopra / 公式 | その人たちの公演を探す |
-| ぴあ / ローチケ | チケット正本リンク |
+## 映画
 
-## 映画 → 定例フェス + Time Out（暫定本線）
+定例の映画祭・野外上映の公式ページを見る。会期がまだ出ていない時期は空になる。
 
-集約サイトの決定版はない。v1は次で回す。
-
-```text
-1. docs/FILM_SOURCES.md の定例リスト（日比谷／すみだ／新宿／麻布台／TIFF など）
-2. Time Out Tokyo の映画カテゴリで野外シネマ・映画祭を拾う
-3. 公式ページで日程・会場を正本確認
-```
+- 東京国際映画祭
+- HIBIYA CINEMA FESTIVAL
+- すみだパークシネマフェスティバル
+- 新宿パークシネマフェスティバル
+- 麻布台ヒルズ OUTDOOR CINEMA
 
 詳細: [`docs/FILM_SOURCES.md`](./docs/FILM_SOURCES.md)
 
-### いまのおすすめ組み合わせ
+## ファッション
 
-```text
-美術: Tokyo Art Beat
-音楽: MAKI由来の core artists → related → 公式/LIVENEXで日程
-映画: 定例シネマフェス + Time Out Tokyo（映画）→ 公式で正本
-自分メモ: 気になる追加作家は artists.json に足す／定例映画祭は FILM_SOURCES に足す
-```
-
-ぴあ WEB API は法人契約前提なので、個人のv1では使わない。
+- Rakuten Fashion Week TOKYO
+- Creative Space 8/
 
 ## このアプリの役割
 
-- 集約した予定を **見やすくする**（カレンダー／リスト）
-- Notion に **1リンクで埋め込む**
-- 収集そのものは Cursor 月次（リマインド Issue）or 将来の取得スクリプト
+- 集めた予定をカレンダーとリストで見る
+- Notion に1リンクで埋め込む
+- 更新は GitHub Actions が毎日行う
 
-データは `public/events.json`。更新したらデプロイ（または git push → Vercel）。
+データは `public/events.json`。更新結果は `public/update-status.json`。

@@ -9,7 +9,6 @@ import {
   isSameMonth,
   isWithinInterval,
   parseISO,
-  startOfDay,
   startOfMonth,
   startOfWeek,
 } from 'date-fns'
@@ -53,6 +52,7 @@ function overlapsDay(event: CultureEvent, day: Date) {
 
 export default function App() {
   const [events, setEvents] = useState<CultureEvent[]>([])
+  const [updatedAt, setUpdatedAt] = useState<string | null>(null)
   const [artistSeed, setArtistSeed] = useState<ArtistSeed | null>(null)
   const [today] = useState(() => new Date())
   const [cursor, setCursor] = useState(() => startOfMonth(today))
@@ -69,6 +69,10 @@ export default function App() {
       .then((r) => r.json())
       .then((data: ArtistSeed) => setArtistSeed(data))
       .catch(() => setArtistSeed(null))
+    fetch('./update-status.json')
+      .then((r) => r.json())
+      .then((data: { updatedAt?: string }) => setUpdatedAt(data.updatedAt ?? null))
+      .catch(() => setUpdatedAt(null))
   }, [])
 
   const filtered = useMemo(
@@ -94,19 +98,32 @@ export default function App() {
       .sort((a, b) => a.start.localeCompare(b.start))
   }, [filtered, selected])
 
-  const upcoming = useMemo(
-    () =>
-      [...filtered]
-        .filter((e) => parseISO(e.end) >= startOfDay(today))
-        .sort((a, b) => a.start.localeCompare(b.start))
-        .slice(0, 16),
-    [filtered, today],
-  )
+  const upcoming = useMemo(() => {
+    const todayIso = format(today, 'yyyy-MM-dd')
+    return [...filtered]
+      .filter((e) => e.end >= todayIso)
+      .sort((a, b) => {
+        const aSoon = a.start >= todayIso ? 0 : 1
+        const bSoon = b.start >= todayIso ? 0 : 1
+        return aSoon - bSoon || a.start.localeCompare(b.start) || a.title.localeCompare(b.title, 'ja')
+      })
+      .slice(0, 24)
+  }, [filtered, today])
 
   const editionDate = selected ?? today
   const enDate = format(editionDate, 'MMMM d, yyyy', { locale: enUS })
   const jaDate = format(editionDate, 'yyyy年M月d日（E）', { locale: ja })
   const weekLabel = format(editionDate, 'EEEE', { locale: enUS }).toUpperCase()
+  const updatedLabel = updatedAt
+    ? new Intl.DateTimeFormat('ja-JP', {
+        timeZone: 'Asia/Tokyo',
+        year: 'numeric',
+        month: 'numeric',
+        day: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+      }).format(new Date(updatedAt))
+    : null
 
   return (
     <div className="page">
@@ -134,6 +151,12 @@ export default function App() {
           <span>左：暦</span>
           <span className="vbar" aria-hidden="true" />
           <span>右：本日の欄</span>
+          {updatedLabel ? (
+            <>
+              <span className="vbar" aria-hidden="true" />
+              <span>更新 {updatedLabel}</span>
+            </>
+          ) : null}
         </div>
         <div className="rule-single" aria-hidden="true" />
       </header>
@@ -267,6 +290,7 @@ export default function App() {
       <footer className="colophon">
         <div className="rule-single" aria-hidden="true" />
         <p>Printed for the quiet hours · Music · Art · Fashion · Film</p>
+        <p>公式ページから毎日更新</p>
       </footer>
     </div>
   )

@@ -1,29 +1,31 @@
 # 更新スケジュール
 
-イベント・展覧会カレンダーは **月に1回** 更新する。
+イベント・展覧会カレンダーは **毎日自動更新** する。
 
-## 毎月やること（目安 30〜60分）
+## 自動でやること
 
-1. `public/artists.json` の core を確認（増減あれば直す）
-2. Cursor に依頼:
+1. GitHub Actions が毎日 06:00 JST に `scripts/update-events.mjs` を実行する
+2. 公式の美術館、ファッションウィーク、映画祭、アーティストページから予定を取る
+3. `public/events.json` と `public/update-status.json` を更新して `main` に commit する
+4. Vercel が `main` の push を受けて本番へ反映する
 
-```text
-artists.json の core → related の順で、東京/京都の音楽イベントを直近2〜3ヶ月分拾って
-events.json を更新して。
-美術は Tokyo Art Beat 視点で足して。
-映画はシネマフェスティバル／映画祭（野外上映含む）を Time Out Tokyo 映画カテゴリと
-docs/FILM_SOURCES.md の定例リストから拾って足して。
-終わったイベントは削除 or アーカイブ。
+手動で回す場合:
+
+```bash
+npm run update-events
 ```
 
-3. ローカル確認: `npm run dev`
-4. `git commit` → `git push`（Vercel が自動デプロイ）
+終わった予定は次回の取得で外れる。取得に失敗したソースだけ、前回の未来分を残す。
 
-## 自動化
+## 対象
 
-- GitHub Actions: 毎月1日に Issue を立ててリマインド（実装済み）
-- Vercel: `main` push で本番反映
+- 美術: 東京・京都の主要館の公式展覧会ページ
+- ファッション: Rakuten Fashion Week TOKYO と Creative Space 8/
+- 映画: TIFF、日比谷、すみだ、新宿、麻布台の公式ページ。会期が公開されたら入る
+- 音楽: `data/sources.json` に公式URLがある core artists の東京・京都公演
+
+集約サイトの転載はしない。詳細は [`SOURCES.md`](../SOURCES.md)。
 
 ## Notion
 
-公開URLを1つ貼るだけ。データ更新のたびにNotion側は触らなくてよい。
+公開URLを1つ貼るだけ。データ更新のたびに Notion 側は触らなくてよい。
